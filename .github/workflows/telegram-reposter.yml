@@ -15,7 +15,7 @@ concurrency:
 jobs:
   repost:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,11 +23,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install Telethon
+        run: pip install telethon
       - name: Repost one queued message
         env:
-          TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
-          SOURCE_CHANNEL: "@Football_Europea"
-          DEST_CHANNEL: "@footPulse_news"
+          TG_API_ID: \${{ secrets.TG_API_ID }}
+          TG_API_HASH: \${{ secrets.TG_API_HASH }}
+          TG_SESSION_STRING: \${{ secrets.TG_SESSION_STRING }}
+          SOURCE_CHANNEL: "Football_Europea"
+          DEST_CHANNEL: "footPulse_news"
         run: python telegram_reposter.py
       - name: Save repost queue and offset
         run: |
